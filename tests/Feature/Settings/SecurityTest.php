@@ -29,8 +29,39 @@ class SecurityTest extends TestCase
             ->get(route('security.edit'))
             ->assertInertia(fn (Assert $page) => $page
                 ->component('settings/security')
+                ->where('canManagePasskeys', true)
+                ->where('passkeys', [])
                 ->where('canManageTwoFactor', true)
                 ->where('twoFactorEnabled', false),
+            );
+    }
+
+    public function test_security_page_only_lists_the_users_own_passkeys()
+    {
+        $this->skipUnlessFortifyHas(Features::passkeys());
+
+        $user = User::factory()->create();
+        $passkey = $user->passkeys()->create([
+            'name' => 'My laptop',
+            'credential_id' => 'own-credential',
+            'credential' => [],
+        ]);
+
+        User::factory()->create()->passkeys()->create([
+            'name' => 'Another laptop',
+            'credential_id' => 'other-credential',
+            'credential' => [],
+        ]);
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
+            ->get(route('security.edit'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('passkeys', 1)
+                ->where('passkeys.0.id', $passkey->id)
+                ->where('passkeys.0.name', 'My laptop')
+                ->where('passkeys.0.last_used_at_diff', null)
+                ->missing('passkeys.0.credential'),
             );
     }
 
@@ -61,6 +92,7 @@ class SecurityTest extends TestCase
             'confirm' => true,
             'confirmPassword' => false,
         ]);
+        Features::passkeys(['confirmPassword' => false]);
 
         $this->actingAs($user)
             ->get(route('security.edit'))
@@ -68,6 +100,21 @@ class SecurityTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('settings/security'),
             );
+    }
+
+    public function test_security_page_requires_password_confirmation_when_only_passkeys_require_it()
+    {
+        $this->skipUnlessFortifyHas(Features::passkeys());
+
+        Features::twoFactorAuthentication([
+            'confirm' => true,
+            'confirmPassword' => false,
+        ]);
+        Features::passkeys(['confirmPassword' => true]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('security.edit'))
+            ->assertRedirect(route('password.confirm'));
     }
 
     public function test_security_page_renders_without_two_factor_when_feature_is_disabled()
@@ -83,6 +130,8 @@ class SecurityTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('settings/security')
+                ->where('canManagePasskeys', false)
+                ->where('passkeys', [])
                 ->where('canManageTwoFactor', false)
                 ->missing('twoFactorEnabled')
                 ->missing('requiresConfirmation'),
