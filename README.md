@@ -10,7 +10,7 @@ Requires PHP 8.4+ and Node.js 22.12+.
 laravel new my-app --using=gvp/gvp-laravel-template
 ```
 
-The template includes Laravel's React starter kit, Pest with browser testing, Laravel Boost, the Laravel AI SDK, S3 filesystem support, Spatie Permission, and Spatie Login Link.
+The template includes Laravel's React starter kit, Pest with browser testing, Laravel Boost, the Laravel AI SDK, Laravel MCP, S3 filesystem support, Spatie Permission, and Spatie Login Link.
 
 After installation, the database is migrated and seeded with:
 

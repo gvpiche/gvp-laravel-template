@@ -6,8 +6,26 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Ai\AnonymousAgent;
 use Laravel\Ai\Contracts\ConversationStore;
 use Laravel\Ai\Messages\UserMessage;
+use Laravel\Mcp\Response;
+use Laravel\Mcp\Server;
+use Laravel\Mcp\Server\Tool;
 
 uses(RefreshDatabase::class);
+
+class TemplateStatusTool extends Tool
+{
+    public function handle(): Response
+    {
+        return Response::text('The template is ready.');
+    }
+}
+
+class TemplateStatusServer extends Server
+{
+    protected array $tools = [
+        TemplateStatusTool::class,
+    ];
+}
 
 test('the AI SDK can resolve its provider and prompt an agent without credentials', function () {
     AnonymousAgent::fake(['The template is ready.']);
@@ -26,6 +44,12 @@ test('the AI SDK can store conversation messages using the published migrations'
     $store->storeUserMessage($conversationId, null, null, AnonymousAgent::class, new UserMessage('Hello'));
 
     expect($store->getLatestConversationMessages($conversationId, 10)->first()->content)->toBe('Hello');
+});
+
+test('an MCP server can expose a tool', function () {
+    TemplateStatusServer::tool(TemplateStatusTool::class)
+        ->assertOk()
+        ->assertSee('The template is ready.');
 });
 
 test('the S3 filesystem can be created from the configured disk', function () {
