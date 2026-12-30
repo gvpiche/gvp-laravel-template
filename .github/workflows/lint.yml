@@ -46,8 +46,5 @@ jobs:
       - name: Run Larastan
         run: composer types:check
 
-      - name: Format Frontend
-        run: npm run format:check
-
-      - name: Lint Frontend
-        run: npm run lint:check
+      - name: Check Frontend
+        run: npm run check

@@ -65,6 +65,5 @@ jobs:
 
       - name: Check frontend
         run: |
-          npm run lint:check
-          npm run format:check
+          npm run check
           npm run types:check

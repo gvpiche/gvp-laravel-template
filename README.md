@@ -21,6 +21,15 @@ In local environments, the login page displays shortcuts for both seeded users.
 
 The Laravel installer handles frontend dependencies and assets. Use `--npm` to install and build them, or `--no-node` to skip them. After selecting a different database, run `php artisan db:seed --class=UserSeeder` to seed its local users.
 
+## Frontend tooling
+
+[Vite+](https://viteplus.dev) builds, lints, and formats the frontend. Its settings are in `vite.config.ts`.
+
+```bash
+npm run check
+npm run check:fix
+```
+
 ## Passkeys
 
 Passkeys only work when `APP_URL` matches the address in your browser, including the port. For example, set `APP_URL=http://localhost:8000` when you use `php artisan serve`.
