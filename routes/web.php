@@ -12,3 +12,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 require __DIR__.'/settings.php';
+
+if (config('converse.web_chat_enabled')) {
+    require __DIR__.'/chat.php';
+}

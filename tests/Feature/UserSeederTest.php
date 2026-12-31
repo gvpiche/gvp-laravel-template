@@ -35,4 +35,6 @@ test('it can log in as the seeded admin through the login link route', function 
     ])->assertRedirect('/dashboard');
 
     $this->assertAuthenticatedAs($admin);
+
+    $this->get('/dashboard')->assertOk();
 });

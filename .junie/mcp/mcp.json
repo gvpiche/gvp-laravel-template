@@ -1,9 +1,9 @@
 {
     "mcpServers": {
         "laravel-boost": {
-            "command": "/Users/gvp/Library/Application Support/Herd/bin/php83",
+            "command": "php",
             "args": [
-                "/Users/gvp/code/gvp/gvp-laravel-template/artisan",
+                "artisan",
                 "boost:mcp"
             ]
         }

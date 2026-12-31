@@ -20,6 +20,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Admin User',
                 'password' => 'test1234',
+                'email_verified_at' => now(),
             ],
         );
 
@@ -30,6 +31,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Regular User',
                 'password' => 'test1234',
+                'email_verified_at' => now(),
             ],
         );
     }

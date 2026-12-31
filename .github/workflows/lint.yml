@@ -8,11 +8,6 @@ on:
       - master
       - workos
   pull_request:
-    branches:
-      - develop
-      - main
-      - master
-      - workos
 
 permissions:
   contents: read
@@ -21,15 +16,17 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           php-version: '8.4'
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
 
@@ -41,8 +38,8 @@ jobs:
       - name: Run Pint
         run: composer lint:check
 
-      - name: Format Frontend
-        run: npm run format:check
+      - name: Run Larastan
+        run: composer types:check
 
-      - name: Lint Frontend
-        run: npm run lint:check
+      - name: Check Frontend
+        run: npm run check
