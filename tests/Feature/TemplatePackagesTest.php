@@ -1,11 +1,16 @@
 <?php
 
+use App\Ai\Agents\Assistant;
 use Illuminate\Filesystem\AwsS3V3Adapter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Ai\AnonymousAgent;
 use Laravel\Ai\Contracts\ConversationStore;
 use Laravel\Ai\Messages\UserMessage;
+use Laravel\Converse\BotEvents\Message;
+use Laravel\Converse\Facades\Converse;
+use Laravel\Converse\Thread;
+use Laravel\Converse\User as ChatUser;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Tool;
@@ -44,6 +49,21 @@ test('the AI SDK can store conversation messages using the published migrations'
     $store->storeUserMessage($conversationId, null, null, AnonymousAgent::class, new UserMessage('Hello'));
 
     expect($store->getLatestConversationMessages($conversationId, 10)->first()->content)->toBe('Hello');
+});
+
+test('the assistant bot answers chat messages', function () {
+    Assistant::fake(['The template is ready.']);
+    Converse::get('assistant')->connection('slack');
+    $converse = Converse::fake();
+
+    Converse::incoming('assistant', Message::make(
+        new Thread('slack', 'C0123456789'),
+        'Is the template ready?',
+        new ChatUser('U0000001', name: 'Jane'),
+        now()->toDateTimeImmutable(),
+    )->withMention());
+
+    $converse->assertSent('The template is ready.');
 });
 
 test('an MCP server can expose a tool', function () {

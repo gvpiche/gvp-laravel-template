@@ -14,6 +14,7 @@
         "php": "^8.4",
         "inertiajs/inertia-laravel": "^3.8.0",
         "laravel/ai": "^1.7",
+        "laravel/converse": "^1.1",
         "laravel/fortify": "^1.45.0",
         "laravel/framework": "^13.50.0",
         "laravel/mcp": "^1.4",
@@ -36,6 +37,7 @@
         "pestphp/pest": "^5.5.0",
         "pestphp/pest-plugin-browser": "^5.3",
         "pestphp/pest-plugin-drift": "^5.0.0",
+        "pestphp/pest-plugin-evals": "^5.1",
         "pestphp/pest-plugin-laravel": "^5.0.1"
     },
     "autoload": {
