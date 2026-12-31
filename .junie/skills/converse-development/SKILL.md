@@ -2,6 +2,7 @@
 name: converse-development
 description: >-
   Laravel Converse chat bots on Slack, Telegram, GitHub, Microsoft Teams, and the server side of the web chat. Use when work touches `routes/bot.php`, the `Converse` facade, a `Laravel\Converse` class, `config/converse.php`, or a `converse:*` or `make:bot` command, or when a Converse bot ignores messages, replies twice, or fails webhook verification.
+  Also use when a React page renders a `Converse::chat()` payload or imports from `@laravel/converse-react`.
   For an AI SDK agent that no bot answers through, use ai-sdk-development.
 license: MIT
 metadata:

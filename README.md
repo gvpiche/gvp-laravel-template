@@ -46,6 +46,8 @@ php artisan converse:chat assistant
 
 To answer on Slack, Telegram, GitHub, or Microsoft Teams, add the connection in `routes/bot.php` and run `php artisan converse:setup slack`. Chat platforms need a public URL and a running queue worker.
 
+A web chat is included but disabled, so new apps do not expose its page or endpoints. To enable it, set `CONVERSE_WEB_CHAT_ENABLED=true` in `.env`, run a queue worker, and open `/chat`. Verified users can then chat with the assistant, and each reply calls your AI provider. To build your own interface, replace `resources/js/pages/chat.tsx` or use the `useChat` hook from `@laravel/converse-react`.
+
 Agent evals live in `tests/Evals`. They call a real model, so normal test runs skip them. Run them with `./vendor/bin/pest --evals`.
 
 ## Testing

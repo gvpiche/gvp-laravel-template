@@ -1,6 +1,21 @@
 <?php
 
+$webChatEnabled = (bool) env('CONVERSE_WEB_CHAT_ENABLED', false);
+
 return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Web Chat
+    |--------------------------------------------------------------------------
+    |
+    | The web chat is disabled by default, so a new application exposes neither
+    | the chat page nor its endpoints. When enabled, any verified user may
+    | chat with the assistant bot, and each reply calls your AI provider.
+    |
+    */
+
+    'web_chat_enabled' => $webChatEnabled,
 
     /*
     |--------------------------------------------------------------------------
@@ -46,13 +61,13 @@ return [
             'tenant_id' => env('TEAMS_TENANT_ID'),
         ],
 
-        'web' => [
+        'web' => $webChatEnabled ? [
             'driver' => 'web',
-            'middleware' => ['web'],
+            'middleware' => ['web', 'auth', 'verified'],
             'guard' => env('CONVERSE_WEB_GUARD'),
             'guests' => env('CONVERSE_WEB_GUESTS', false),
             'transport' => env('CONVERSE_WEB_TRANSPORT', 'stream'),
-        ],
+        ] : null,
 
     ],
 
